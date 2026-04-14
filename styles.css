@@ -1,0 +1,316 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── ANIMATIONS ───────────────────────────────────────────────────────── */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; text-shadow: 0 0 8px rgba(0, 240, 255, 0.8); }
+    100% { opacity: 0.6; }
+}
+
+/* ── BASE ─────────────────────────────────────────────────────────────── */
+body {
+    min-width: 320px;
+    max-width: 400px;
+    width: 100vw;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+
+    /* Animated subtle background gradient */
+    background: linear-gradient(135deg, #09090b, #130a21, #060e14, #09090b);
+    background-size: 300% 300%;
+    animation: gradientShift 12s ease-in-out infinite;
+}
+
+/* ── HEADER ───────────────────────────────────────────────────────────── */
+.header {
+    background: rgba(20, 20, 25, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #00f0ff; /* Neon cyan */
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    display: flex;
+    align-items: center;
+    
+    /* Fade + Slide */
+    animation: slideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ── MAIN ACTIONS GRID ────────────────────────────────────────────────── */
+#actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 16px;
+    background: radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.05), transparent 70%);
+}
+
+.action-btn {
+    width: 100%;
+    padding: 12px 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px; /* Rounded corners */
+    color: #e8e8e8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* Smooth transition */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Glassmorphism */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+    /* Fade + Slide */
+    animation: slideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Stagger button entry animations */
+.action-btn:nth-child(1) { animation-delay: 0.05s; }
+.action-btn:nth-child(2) { animation-delay: 0.10s; }
+.action-btn:nth-child(3) { animation-delay: 0.15s; }
+.action-btn:nth-child(4) { animation-delay: 0.20s; }
+
+/* Ripple Base Element */
+.action-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 250%;
+    padding-bottom: 250%;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.4) 0%, rgba(138, 43, 226, 0.1) 100%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+}
+
+/* Trigger Ripple on active click */
+.action-btn:active::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    transition: 0s;
+}
+
+/* Fade Ripple on release */
+.action-btn:not(:active)::after {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+/* Hover: Neon Border Glow + Scale */
+.action-btn:hover {
+    background: rgba(138, 43, 226, 0.15); /* Purple tint underneath */
+    border-color: #00f0ff; /* Neon border glow */
+    color: #fff;
+    /* Outer + Inner glow stacking */
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.5), inset 0 0 8px rgba(0, 240, 255, 0.2); 
+    transform: scale(1.05); /* Slight scale */
+}
+
+.action-btn:active {
+    transform: scale(0.98);
+}
+
+.action-btn.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    border-color: rgba(0, 240, 255, 0.5);
+    background: rgba(0, 240, 255, 0.05);
+    box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.2);
+    animation: pulse 1.5s infinite;
+}
+
+/* ── RESULTS CONTAINER ────────────────────────────────────────────────── */
+#results-container {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+#results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#copy-all-btn {
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid rgba(0, 123, 255, 0.4); /* Neon blue */
+    color: #007bff;
+    border-radius: 4px;
+    background: rgba(0, 123, 255, 0.1);
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+#copy-all-btn:hover {
+    background: rgba(0, 123, 255, 0.25);
+    color: #fff;
+    border-color: #00f0ff;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+#results-list {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* Scrollbar Styling */
+#results-list::-webkit-scrollbar {
+    width: 6px;
+}
+#results-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+}
+#results-list::-webkit-scrollbar-thumb {
+    background: rgba(138, 43, 226, 0.4);
+    border-radius: 4px;
+}
+#results-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 240, 255, 0.6);
+}
+
+.result-item {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: rgba(40, 40, 50, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    font-size: 11px;
+    color: #e0e0e0;
+    line-height: 1.4;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease-out both; 
+    
+    /* Flex alignment for copy button */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.result-item:last-child {
+    margin-bottom: 0;
+}
+
+.result-text {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Clean 2-line truncation for massively long strings */
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    word-break: break-all;
+    flex: 1; 
+}
+
+.copy-item-btn {
+    padding: 5px 10px;
+    background: rgba(138, 43, 226, 0.1);
+    border: 1px solid rgba(138, 43, 226, 0.4);
+    color: #d19bff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0; /* Ensures button never collapses */
+}
+
+.copy-item-btn:hover {
+    background: rgba(138, 43, 226, 0.3);
+    color: #fff;
+    border-color: #d19bff;
+    box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+    transform: scale(1.05);
+}
+
+/* ── STATUS BAR ───────────────────────────────────────────────────────── */
+#status-bar {
+    padding: 10px 16px;
+    font-size: 11px;
+    color: #666;
+    background: rgba(10, 10, 12, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+#status-bar::before {
+    content: '>';
+    margin-right: 8px;
+    color: #555;
+    font-weight: bold;
+}
+
+#status-bar.error {
+    color: #ff3366; /* Neon red/pink */
+    text-shadow: 0 0 5px rgba(255, 51, 102, 0.4);
+}
+
+#status-bar.error::before {
+    content: '[ERR]';
+    color: #ff3366;
+}
+
+#status-bar.success {
+    color: #00ff9d; /* Neon green */
+    text-shadow: 0 0 5px rgba(0, 255, 157, 0.4);
+}
+
+#status-bar.success::before {
+    content: '[OK]';
+    color: #00ff9d;
+}

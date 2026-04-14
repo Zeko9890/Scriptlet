@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroActions</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="popup.js"></script>
+</head>
+<body>
+    <div class="header">
+        MicroActions
+    </div>
+    
+    <div id="actions-grid">
+        <button class="action-btn" data-action="removePopups">Remove Popups</button>
+        <button class="action-btn" data-action="removeAds">Remove Ads</button>
+        <button class="action-btn" data-action="darkMode">Dark Mode</button>
+        <button class="action-btn" data-action="extractLinks">Extract Links</button>
+    </div>
+
+    <div id="results-container" style="display:none">
+        <div id="results-header">
+            <span id="results-count"></span>
+            <button id="copy-all-btn">Copy all</button>
+        </div>
+        <div id="results-list"></div>
+    </div>
+
+    <div id="status-bar">Ready</div>
+</body>
+</html>
